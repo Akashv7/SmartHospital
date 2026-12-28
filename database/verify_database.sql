@@ -2,27 +2,62 @@
 USE SmartHospitalDB;
 GO
 
--- Check all six table counts
+-- 1. VERIFY ALL SIX TABLES EXIST
+
+SELECT TABLE_SCHEMA, TABLE_NAME
+FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_SCHEMA = 'dbo'
+  AND TABLE_TYPE = 'BASE TABLE'
+ORDER BY TABLE_NAME;
+GO
+
+-- 2. VERIFY RECORD COUNTS
+
 SELECT 'Patient' AS TableName, COUNT(*) AS TotalRows
-FROM Patient
+FROM dbo.Patient
 
 UNION ALL
 
-SELECT 'Doctor', COUNT(*) FROM Doctor
+SELECT 'Doctor', COUNT(*) FROM dbo.Doctor
 
 UNION ALL
 
-SELECT 'Clinic', COUNT(*) FROM Clinic
+SELECT 'Clinic', COUNT(*) FROM dbo.Clinic
 
 UNION ALL
 
-SELECT 'Appointment', COUNT(*) FROM Appointment
+SELECT 'Appointment', COUNT(*) FROM dbo.Appointment
 
 UNION ALL
 
-SELECT 'Prescription', COUNT(*) FROM Prescription
+SELECT 'Prescription', COUNT(*) FROM dbo.Prescription
 
 UNION ALL
 
-SELECT 'Billing', COUNT(*) FROM Billing;
+SELECT 'Billing', COUNT(*) FROM dbo.Billing;
+GO
+
+-- 3. VERIFY PRIMARY KEYS
+
+SELECT
+    TABLE_NAME,
+    COLUMN_NAME
+FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE
+WHERE CONSTRAINT_NAME IN (
+    SELECT CONSTRAINT_NAME
+    FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS
+    WHERE CONSTRAINT_TYPE = 'PRIMARY KEY'
+      AND TABLE_SCHEMA = 'dbo'
+)
+ORDER BY TABLE_NAME;
+GO
+
+-- 4. VERIFY FOREIGN KEYS
+
+SELECT
+    OBJECT_NAME(parent_object_id) AS TableName,
+    name AS ForeignKeyName,
+    OBJECT_NAME(referenced_object_id) AS ReferencedTable
+FROM sys.foreign_keys
+ORDER BY TableName;
 GO
