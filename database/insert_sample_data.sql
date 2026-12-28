@@ -2,9 +2,10 @@
 USE SmartHospitalDB;
 GO
 
--- INSERT 10 CLINICS
+-- 1. INSERT 10 CLINICS
 
-INSERT INTO Clinic (ClinicName, City, ContactNumber)
+INSERT INTO dbo.Clinic
+(ClinicName, City, ContactNumber)
 VALUES
 ('Apollo Clinic', 'Chennai', '9876500001'),
 ('City Care Hospital', 'Coimbatore', '9876500002'),
@@ -18,16 +19,11 @@ VALUES
 ('Wellness Clinic', 'Chennai', '9876500010');
 GO
 
--- VERIFY
-SELECT * FROM Clinic;
-GO
+-- 2. INSERT 10 PATIENTS
 
-
-
--- INSERT 10 PATIENTS
-
-INSERT INTO Patient
-(FirstName, LastName, DateOfBirth, Gender, Phone, Email, BloodGroup, RegisteredDate)
+INSERT INTO dbo.Patient
+(FirstName, LastName, DateOfBirth, Gender, Phone,
+ Email, BloodGroup, RegisteredDate)
 VALUES
 ('Arun', 'Kumar', '2000-05-12', 'Male', '9000000001', 'arun@gmail.com', 'O+', '2026-01-01'),
 ('Priya', 'Sharma', '1998-08-20', 'Female', '9000000002', 'priya@gmail.com', 'A+', '2026-01-02'),
@@ -41,15 +37,11 @@ VALUES
 ('Anitha', 'Rani', '2000-07-30', 'Female', '9000000010', 'anitha@gmail.com', 'A+', '2026-01-10');
 GO
 
-SELECT * FROM Patient;
-GO
+-- 3. INSERT 10 DOCTORS
 
-
-
--- INSERT 10 DOCTORS
-
-INSERT INTO Doctor
-(FirstName, LastName, Specialization, ClinicID, ConsultationFee, YearsOfExperience)
+INSERT INTO dbo.Doctor
+(FirstName, LastName, Specialization, ClinicID,
+ ConsultationFee, YearsOfExperience)
 VALUES
 ('Ramesh', 'Kumar', 'Cardiology', 1, 800, 15),
 ('Lakshmi', 'Devi', 'Neurology', 2, 1000, 12),
@@ -63,18 +55,13 @@ VALUES
 ('Anitha', 'Devi', 'Dermatology', 10, 550, 6);
 GO
 
-SELECT * FROM Doctor;
-GO
-
-
-
--- INSERT 200 APPOINTMENTS
+-- 4. INSERT 200 APPOINTMENTS
 
 DECLARE @i INT = 1;
 
 WHILE @i <= 200
 BEGIN
-    INSERT INTO Appointment
+    INSERT INTO dbo.Appointment
     (PatientID, DoctorID, AppointmentDate, Reason)
     VALUES
     (
@@ -88,15 +75,9 @@ BEGIN
 END;
 GO
 
-SELECT COUNT(*) AS TotalAppointments
-FROM Appointment;
-GO
+-- 5. INSERT 10 PRESCRIPTIONS
 
-
-
--- INSERT 10 PRESCRIPTIONS
-
-INSERT INTO Prescription
+INSERT INTO dbo.Prescription
 (AppointmentID, MedicineName, Dosage, DurationDays)
 VALUES
 (1, 'Paracetamol', '500mg', 5),
@@ -111,14 +92,9 @@ VALUES
 (10, 'ORS', '1 sachet', 2);
 GO
 
-SELECT * FROM Prescription;
-GO
+-- 6. INSERT 10 BILLING RECORDS
 
-
-
--- INSERT 10 BILLING RECORDS
-
-INSERT INTO Billing
+INSERT INTO dbo.Billing
 (AppointmentID, Amount, PaymentStatus, BillDate)
 VALUES
 (1, 800, 'Paid', '2026-01-01'),
@@ -133,5 +109,17 @@ VALUES
 (10, 550, 'Paid', '2026-01-10');
 GO
 
-SELECT * FROM Billing;
+-- 7. VERIFY ALL RECORD COUNTS
+
+SELECT 'Clinic' AS TableName, COUNT(*) AS TotalRows FROM dbo.Clinic
+UNION ALL
+SELECT 'Patient', COUNT(*) FROM dbo.Patient
+UNION ALL
+SELECT 'Doctor', COUNT(*) FROM dbo.Doctor
+UNION ALL
+SELECT 'Appointment', COUNT(*) FROM dbo.Appointment
+UNION ALL
+SELECT 'Prescription', COUNT(*) FROM dbo.Prescription
+UNION ALL
+SELECT 'Billing', COUNT(*) FROM dbo.Billing;
 GO
